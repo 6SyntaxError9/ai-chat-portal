@@ -1,272 +1,344 @@
-# 🚀 AI Chat Portal
+# AI Chat Portal 🤖💬
 
-A modern, full-stack AI chat application with real-time WebSocket messaging, conversation intelligence, and semantic search powered by local LLM via LM Studio.
+A full-stack AI-powered chat application with intelligent conversation management, semantic search, and real-time messaging.
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![Django](https://img.shields.io/badge/Django-5.0-green)
-![React](https://img.shields.io/badge/React-18-blue)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-blue)
-![WebSocket](https://img.shields.io/badge/WebSocket-Channels-orange)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![Django](https://img.shields.io/badge/Django-5.1-green)
+![React](https://img.shields.io/badge/React-18-61dafb)
+![LM Studio](https://img.shields.io/badge/LM%20Studio-Compatible-purple)
 
 ## ✨ Features
 
-- 🔄 **Real-time Chat** - WebSocket-powered instant messaging
-- 🤖 **Local AI** - Powered by LM Studio (privacy-first, no API costs)
-- 💬 **Conversation Management** - Create, view, and archive conversations
-- 📊 **Analytics** - AI-generated summaries and sentiment analysis
-- 🧠 **Semantic Search** - Find conversations by meaning using embeddings
-- 🎯 **Sentiment Tracking** - Monitor conversation mood over time
-- 🔖 **Message Features** - Bookmark messages and add reactions
-- 🎤 **Voice Input** - Speech-to-text support (Chrome)
-- 📱 **Responsive Design** - Works on all devices
-- 🌙 **Dark Mode** - Beautiful dark theme
+### 1. **Real-Time Chat**
+- Seamless conversation with local LLM (via LM Studio)
+- WebSocket-based real-time messaging
+- Message history and persistence
+- Voice input support (Chrome)
 
-## 🛠️ Tech Stack
+### 2. **Conversation Storage**
+- SQLite database for development
+- Complete message history with timestamps
+- Conversation metadata and analytics
+- User-friendly conversation management
 
-**Backend:**
-- Django 5.0 + Django REST Framework
-- Django Channels (WebSocket)
-- PostgreSQL 15
-- LM Studio (local LLM inference)
+### 3. **AI-Powered Summarization**
+- Automatic conversation summarization when ended
+- Topic extraction using AI
+- Sentiment analysis
+- Key insights generation
 
-**Frontend:**
-- React 18 + Vite
-- Tailwind CSS
-- Zustand (state management)
-- Axios (HTTP client)
+### 4. **Intelligent Search**
+- Semantic search across past conversations
+- Hybrid keyword + AI search
+- Relevance scoring
+- Search in titles, summaries, topics, and messages
 
-## 📋 Prerequisites
+## 🏗️ Architecture
 
-- Python 3.11+
-- Node.js 18+
-- PostgreSQL 15+ (or use Docker)
-- LM Studio (for AI features)
-- Git
+ai-chat-portal/
+├── backend/ # Django backend
+│ ├── ai_chat_portal/ # Project settings
+│ ├── chat/ # Chat models & WebSocket consumers
+│ ├── api/ # REST API endpoints
+│ ├── ai_module/ # LLM integration & analysis
+│ ├── manage.py
+│ └── requirements.txt
+│
+└── frontend/ # React frontend
+├── src/
+│ ├── components/ # Reusable components
+│ ├── pages/ # Main pages
+│ ├── services/ # API services
+│ └── hooks/ # Custom hooks
+├── package.json
+└── vite.config.js
+
+text
 
 ## 🚀 Quick Start
 
+### Prerequisites
+
+- Python 3.12+
+- Node.js 18+
+- [LM Studio](https://lmstudio.ai/) (for AI features)
+- Git
+
 ### 1. Clone Repository
 
-git clone https://github.com/yourusername/ai-chat-portal.git
+git clone https://github.com/YOUR_USERNAME/ai-chat-portal.git
 cd ai-chat-portal
 
 text
 
 ### 2. Backend Setup
 
+Navigate to backend
 cd backend
 
 Create virtual environment
 python -m venv venv
 
-Activate (Windows)
+Activate virtual environment
+Windows:
 venv\Scripts\activate
 
-Or Mac/Linux:
+Linux/Mac:
 source venv/bin/activate
+
 Install dependencies
 pip install -r requirements.txt
 
-Copy environment file
-cp .env.example .env
-
-Edit .env with your database settings
 Run migrations
-python manage.py makemigrations
 python manage.py migrate
 
-Create default user
-python manage.py shell
+Create test data (optional)
+python manage.py shell < create_test_data.py
 
-In shell: from django.contrib.auth.models import User; User.objects.get_or_create(username='default_user')
-Exit: exit()
-Start server with Daphne (for WebSocket support)
+Start backend server
 daphne -b 0.0.0.0 -p 8000 ai_chat_portal.asgi:application
 
 text
 
+**Backend will run on:** http://localhost:8000
+
 ### 3. Frontend Setup
 
+Open new terminal
 cd frontend
 
 Install dependencies
 npm install
-
-Copy environment file
-cp .env.example .env
 
 Start development server
 npm run dev
 
 text
 
+**Frontend will run on:** http://localhost:5173
+
 ### 4. LM Studio Setup (Optional for AI features)
 
-1. Download from https://lmstudio.ai/
-2. Install and launch
-3. Download a model (recommended: qwen2.5-coder-7b-instruct)
-4. Go to Developer tab → Start Server (port 1234)
+1. Download and install [LM Studio](https://lmstudio.ai/)
+2. Download a model (recommended: `qwen2.5-coder-7b-instruct`)
+3. Go to "Local Server" tab
+4. Click "Start Server"
+5. Server should run on port 1234
 
-### 5. Access Application
+> **Note**: AI features (summarization, intelligent search) will use fallback methods if LM Studio is not running.
 
-- **Frontend**: http://localhost:5173
-- **Backend API**: http://localhost:8000/api
-- **Admin Panel**: http://localhost:8000/admin
+## 📖 Usage Guide
 
-## 📁 Project Structure
+### Starting a Conversation
 
-ai-chat-portal/
-├── backend/ # Django backend
-│ ├── ai_chat_portal/ # Project settings
-│ ├── chat/ # Chat app (models, views)
-│ ├── api/ # REST API endpoints
-│ ├── ai_module/ # AI/LLM integration
-│ └── manage.py
-├── frontend/ # React frontend
-│ ├── src/
-│ │ ├── components/ # React components
-│ │ ├── pages/ # Page components
-│ │ ├── services/ # API services
-│ │ └── hooks/ # Custom hooks
-│ └── package.json
-└── README.md
+1. Open http://localhost:5173
+2. Click **"New Chat"** button
+3. Type your message and press Enter
+4. AI will respond in real-time
+
+### Ending a Conversation
+
+1. In an active chat, click **"End Chat"** button
+2. AI will generate:
+   - Summary of the conversation
+   - Key topics discussed
+   - Sentiment analysis
+3. View analysis results page
+
+### Intelligent Search
+
+1. Go to **"Intelligence"** page
+2. Enter natural language query (e.g., "travel planning")
+3. System searches across all conversations
+4. Click result to open conversation
+
+### Analytics
+
+1. Click **"Analytics"** on any conversation
+2. View:
+   - Message statistics
+   - Duration and timestamps
+   - Sentiment trends
+   - Key topics
+
+## 🛠️ Configuration
+
+### Backend Configuration
+
+**File: `backend/ai_chat_portal/settings.py`**
+
+Database (default: SQLite)
+DATABASES = {
+'default': {
+'ENGINE': 'django.db.backends.sqlite3',
+'NAME': BASE_DIR / 'db.sqlite3',
+}
+}
+
+LM Studio URL
+LM_STUDIO_BASE_URL = "http://localhost:1234"
 
 text
 
-## 🔧 Configuration
+### Frontend Configuration
 
-### Backend (.env)
-DB_NAME=ai_chat_portal
-DB_USER=postgres
-DB_PASSWORD=postgres
-DB_HOST=localhost
-DB_PORT=5432
-LM_STUDIO_BASE_URL=http://localhost:1234
+**File: `frontend/.env`**
 
-text
-
-### Frontend (.env)
 VITE_API_BASE_URL=http://localhost:8000/api
 VITE_WS_BASE_URL=ws://localhost:8000
-
-text
-
-## 🐳 Docker Deployment
-
-Start all services
-docker-compose up -d
-
-View logs
-docker-compose logs -f
-
-Stop services
-docker-compose down
-
-text
-
-## 📖 API Documentation
-
-### Key Endpoints
-
-- `GET /api/conversations/` - List conversations
-- `POST /api/conversations/` - Create conversation
-- `GET /api/conversations/{id}/` - Get details
-- `POST /api/conversations/{id}/end_conversation/` - End & analyze
-- `POST /api/conversations/query_intelligence/` - Semantic search
-- `GET /api/messages/?conversation_id={id}` - Get messages
-
-### WebSocket
-ws://localhost:8000/ws/chat/{conversation_id}/
 
 text
 
 ## 🧪 Testing
 
-### Backend
+### Backend Tests
+
 cd backend
 python manage.py test
 
 text
 
-### Frontend
-cd frontend
-npm run test
+### Test Intelligence Search
+
+python test_intelligence.py
 
 text
+
+### Test LM Studio Connection
+
+python test_lmstudio.py
+
+text
+
+## 📦 Project Structure
+
+### Backend Components
+
+- **`chat/models.py`**: Database models (Conversation, Message, Metadata)
+- **`chat/consumers.py`**: WebSocket handlers for real-time chat
+- **`api/views.py`**: REST API endpoints
+- **`ai_module/llm_client.py`**: LM Studio integration
+- **`ai_module/conversation_analyzer.py`**: AI analysis functions
+
+### Frontend Components
+
+- **`pages/DashboardPage.jsx`**: Main conversation list
+- **`pages/ChatPage.jsx`**: Chat interface
+- **`pages/IntelligencePage.jsx`**: Semantic search
+- **`pages/AnalysisResultPage.jsx`**: Analysis display
+- **`components/ChatInterface.jsx`**: Message display & input
+- **`services/api.js`**: API client
+
+## 🔧 Troubleshooting
+
+### Backend won't start
+
+Check if port 8000 is in use
+netstat -ano | findstr :8000
+
+Use different port
+daphne -b 0.0.0.0 -p 8001 ai_chat_portal.asgi:application
+
+text
+
+### Frontend won't start
+
+Clear cache and reinstall
+rm -rf node_modules package-lock.json
+npm install
+
+text
+
+### WebSocket connection fails
+
+1. Ensure backend is running with `daphne` (not `runserver`)
+2. Check browser console for WebSocket URL
+3. Verify CORS settings in `settings.py`
+
+### LM Studio not connecting
+
+1. Verify LM Studio server is running
+2. Check port is 1234
+3. Test manually: `curl http://localhost:1234/v1/models`
+
+### Intelligence search returns no results
+
+1. Ensure conversations have been ended (generates summaries)
+2. Check database has conversations: `python manage.py shell`
+3. Try simple keyword like "hi" or "help"
+
+## 📊 Database Schema
+
+### Conversation Table
+
+| Field | Type | Description |
+|-------|------|-------------|
+| id | UUID | Primary key |
+| title | String | Conversation title |
+| description | Text | Optional description |
+| summary | Text | AI-generated summary |
+| key_topics | JSON | Extracted topics |
+| sentiment_score | Float | -1 to 1 |
+| status | String | active/ended |
+| user_id | FK | User reference |
+
+### Message Table
+
+| Field | Type | Description |
+|-------|------|-------------|
+| id | UUID | Primary key |
+| conversation_id | FK | Conversation reference |
+| sender | String | user/ai |
+| content | Text | Message content |
+| created_at | DateTime | Timestamp |
+| is_bookmarked | Boolean | Bookmark flag |
 
 ## 🤝 Contributing
 
 1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+2. Create feature branch: `git checkout -b feature-name`
+3. Commit changes: `git commit -m 'Add feature'`
+4. Push to branch: `git push origin feature-name`
+5. Submit pull request
+
+## 📝 Development Roadmap
+
+- [ ] Multi-user authentication
+- [ ] PostgreSQL for production
+- [ ] Vector embeddings for better search
+- [ ] Export conversations
+- [ ] Dark/light theme toggle
+- [ ] Mobile app (React Native)
+
+## 🐛 Known Issues
+
+- Voice input only works in Chrome
+- Large conversations (1000+ messages) may slow down
+- LM Studio required for best AI features
 
 ## 📄 License
 
-This project is licensed under the MIT License - see [LICENSE](LICENSE) file.
+MIT License - See LICENSE file for details
+
+## 👤 Author
+
+**Kshitiz Sharma**
+- GitHub: [@6SyntaxError9](https://github.com/6SyntaxError9)
+- LinkedIn: [Kshitiz Sharma](https://www.linkedin.com/in/kshitiz-sharma-4623b620a/)
 
 ## 🙏 Acknowledgments
 
-- Django team for the framework
-- React team for the UI library
-- LM Studio for local LLM inference
-- Tailwind CSS for styling
+- [LM Studio](https://lmstudio.ai/) for local LLM support
+- [Django Channels](https://channels.readthedocs.io/) for WebSocket
+- [React](https://react.dev/) for frontend framework
+- [Tailwind CSS](https://tailwindcss.com/) for styling
 
 ## 📞 Support
 
-- 🐛 Issues: [GitHub Issues](https://github.com/yourusername/ai-chat-portal/issues)
-- 📧 Email: your.email@example.com
+For issues and questions:
+- Open an issue on GitHub
+
 
 ---
 
-**Built with ❤️ using Django, React, and LM Studio**
-File 3: backend/.env.example
-text
-# Django Settings
-DEBUG=True
-SECRET_KEY=change-this-in-production-use-strong-secret-key
-ALLOWED_HOSTS=localhost,127.0.0.1
-
-# Database Configuration
-DB_ENGINE=django.db.backends.postgresql
-DB_NAME=ai_chat_portal
-DB_USER=postgres
-DB_PASSWORD=postgres
-DB_HOST=localhost
-DB_PORT=5432
-
-# LM Studio Configuration
-LM_STUDIO_BASE_URL=http://localhost:1234
-LM_STUDIO_MODEL=qwen2.5-coder-7b-instruct
-LM_STUDIO_EMBEDDINGS_MODEL=nomic-ai/nomic-embed-text-v1.5-GGUF
-
-# CORS
-CORS_ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000
-File 4: frontend/.env.example
-text
-VITE_API_BASE_URL=http://localhost:8000/api
-VITE_WS_BASE_URL=ws://localhost:8000
-File 5: LICENSE (Root directory)
-text
-MIT License
-
-Copyright (c) 2025 AI Chat Portal
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+**⭐ Star this repo if you find it useful!**
